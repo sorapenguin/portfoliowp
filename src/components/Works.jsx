@@ -97,7 +97,7 @@ export default function Works() {
           制作物 <span className="sub-title">Works</span>
         </h2>
         <p className="section-lead">
-          学習サービスを軸に 21 件。触れるものから順に並べています。
+          学習サービスを軸に、ゲームやインフラまで。触れるものから順に並べています。
         </p>
 
         {workGroups.map((group) => {
