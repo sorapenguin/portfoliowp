@@ -17,10 +17,32 @@ export const projects = [
 
 そのため、渡すものと渡さないものを分けています。決めた形どおりに作ること・検証を書いて通すことは渡し、何を作るか、何を作らないか、人の目に触れる文章、正しいかどうかの最終判断は自分で持ちます。「それは要らない」は、こちらが言わない限り誰も言わないためです。
 
-構成: Ubuntu VPS / Docker Compose / リバースプロキシ / 共有データベース / 定期バックアップ。開発は AI エージェント（Claude Code・Codex）との分担で進めています。`,
-    tech: ['Docker Compose', 'Traefik', 'nginx', 'Cloudflare', 'Ubuntu VPS', 'PostgreSQL', 'Redis', 'Claude Code', 'Codex'],
+学習サイト群には、共通のアカウント基盤（メール確認・JWT）と、体験版は無料・残りはチケット制にするアクセス制御、教材の暗号化配信を共通部品として持たせています。課金（Stripe）の仕組みまで実装済みですが、本番での有効化は意図的に見送っています。
+
+構成: Ubuntu VPS / Docker Compose / リバースプロキシ / 共有データベース / Prometheus・Grafana による監視 / 定期バックアップ / GitHub Actions。開発は AI エージェント（Claude Code・Codex）との分担で進めています。`,
+    tech: ['Docker Compose', 'Traefik', 'nginx', 'Cloudflare', 'Ubuntu VPS', 'PostgreSQL', 'Redis', 'Prometheus', 'Grafana', 'GitHub Actions', 'Stripe', 'Claude Code', 'Codex'],
     productUrl: null,
     githubUrl: null,
+    sections: [],
+  },
+  {
+    slug: 'project-configlab',
+    title: 'ConfigLab',
+    thumbnail: `${base}images/works/coming-soon.png`,
+    description: 'Dockerfile や Kubernetes の YAML、IAM の JSON を読み、直す行を見つけて自分の条件に合わせる設定レビューの教材。コマンドではなく設定そのものを学びます。TypeScript 製・公開前。',
+    detail: `ConfigLab — 設定を読んで直す学習サイト（公開前・開発中）
+
+コマンドを覚える教材は作ってきたので、次は「渡された設定ファイルを読んで、危ない点・無駄な点に気づく力」を鍛えるものを作っています。
+
+設計の中心は、画面の状態ではなく文書そのものを唯一の状態にすることです。判定は「文書 → 解析 → 意味モデル → 事実」の純粋関数だけで行い、Dockerfile は手書きのパーサー、YAML・JSON は tree-sitter（WebAssembly）で解析します。形式ごとの処理は 1 フォルダ 1 アダプタに分け、基盤を触らずに新しい形式を足せます。
+
+出題は「満たしたい要件」と「壊してはいけない相手」の組で判定します。選択式の問題は全組み合わせを機械で解いて抜け穴を探し、記述式は変異テストで守っています。実際の Docker / Kubernetes での照合や、当てずっぽうで解けないかの検査、アクセシビリティの自動検査（axe-core）も回しています。
+
+構成: React / TypeScript / Vite / Zustand / CodeMirror / Zod / web-tree-sitter / Vitest / Playwright。`,
+    tech: ['React', 'TypeScript', 'Vite', 'Zustand', 'CodeMirror', 'tree-sitter', 'WebAssembly', 'Zod', 'Vitest', 'Playwright'],
+    productUrl: null,
+    githubUrl: null,
+    inProgress: true,
     sections: [],
   },
   {
@@ -306,10 +328,10 @@ Java の学習で、知識よりも先にコードを追う速度で詰まった
 
 「このコードが動くとどうなるか」だけを問う問題集です。Silver / Gold の頻出テーマを、実行結果を答える形式に置き換えています。期待値は javac の実行結果と機械照合してから登録しています。
 
-最近は Java 以外の言語にも広げ、1 つの題材を段階ごとにたどる教材と、学ぶ順番を示す「学習の順路」の画面を加えています。教材の根拠になる規則は、1 本ずつ人が確認して承認したものだけを使っています。
+最近は Java 以外にも広げ、Kotlin・TypeScript・HTML/CSS レイアウトなどを「規則 1 つ = 教材 1 本」の課程として作っています。教材の根拠になる規則は、1 本ずつ人が確認して承認したものだけを使い、Java は javac の実行結果、CSS は実ブラウザの描画と機械照合してから載せます。ユーザーのコードは実行せず、あらかじめ作った実行過程を表示する設計なので、サーバー側でコードを走らせる危険がありません。
 
-構成: React / TypeScript / Vite。Docker + Traefik で VPS に配置。`,
-    tech: ['React', 'TypeScript', 'Vite', 'Docker', 'Traefik', 'VPS'],
+構成: React / TypeScript / Vite（静的配信）。検証は Python・Node・Playwright。Docker + Traefik で VPS に配置。`,
+    tech: ['React', 'TypeScript', 'Vite', 'Playwright', 'Python', 'Docker', 'Traefik', 'VPS'],
     productUrl: 'https://jet.sorapenguin.dev',
     githubUrl: null,
     sections: [
@@ -318,7 +340,7 @@ Java の学習で、知識よりも先にコードを追う速度で詰まった
           `${base}images/works/project-jet/project-jet-1.png`,
           `${base}images/works/project-jet/project-jet-2.png`,
         ],
-        caption: 'コードトレース解答画面。Java コードと行ハイライトによるステップ解説が上部に表示され、下部の 4 択から実行結果を選択します。問題一覧では Silver / Gold のタブで分類し、タグ・ステップ数・問題番号を確認しながら学習できます。606 問を収録し、Java SE 17 頻出テーマ（継承・ポリモーフィズム・ラムダ・Stream など）をコードを読む形式で練習できます。',
+        caption: 'コードトレース解答画面。Java コードと行ハイライトによるステップ解説が上部に表示され、下部の 4 択から実行結果を選択します。問題一覧では Silver / Gold のタブで分類し、タグ・ステップ数・問題番号を確認しながら学習できます。Java SE 17 頻出テーマ（継承・ポリモーフィズム・ラムダ・Stream など）をコードを読む形式で練習できます。',
       },
     ],
   },
@@ -622,8 +644,10 @@ Go で 1 本作ること、そして外部依存を持たないという制約�
 
 当初は通信経路が中心でしたが、いまは AWS の設計判断（構成を選んで、なぜそうなるかを確かめる形）を中心に、Azure・GCP の試験範囲の教材まで増やしています。試験ごとに代表の教材だけ無料で、残りはチケット制です。教材の公開は、内容の確認を通ったものだけに絞っています。
 
-構成: Go 標準ライブラリのみ、embed.FS でシングルバイナリ。Docker + Traefik で VPS に配置。`,
-    tech: ['Go', 'net/http', 'embed.FS', 'Docker', 'VPS'],
+内部には、IAM ポリシーの評価・ファイアウォール規則・VPC の到達性・DNS 解決・TLS 終端・Lambda 呼び出しなど、論点ごとに独立したシミュレーションエンジンがあります。教材（JSON）は起動時にスキーマと参照の整合を検証し、壊れていれば起動を止めます。
+
+構成: Go 標準ライブラリ中心（HCL パーサのみ外部）、embed.FS でシングルバイナリ。Docker + Traefik で VPS に配置。`,
+    tech: ['Go', 'net/http', 'embed.FS', 'HCL', 'JSON Schema', 'Docker', 'VPS'],
     productUrl: 'https://path-trace-lab.sorapenguin.dev',
     githubUrl: null,
     sections: [
@@ -673,12 +697,14 @@ RouteLab と同じ「実際にコマンドを打つ」形式を、ファイア�
 
 LPIC の上位試験を勉強していて、追加でやれる教材が少なかったのが作ったきっかけです。RouteLab の Cisco 版に対する Linux 版にあたります。
 
-「症状の確認 → 調査 → 対処 → 復旧確認」の順に、数ステップのコマンドを続けて打ちます。LPIC の複数レベルを中心に、Docker・Kubernetes・Ansible の典型的な詰まり方も扱っています。演習モードは RouteLab と同じ、選択式・入力式・写経・4 択・音声暗記・カードの 6 種類です。
+「症状の確認 → 調査 → 対処 → 復旧確認」の順に、数ステップのコマンドを続けて打ちます。LPIC の複数レベルを中心に、Docker・Kubernetes・Ansible・Git・Terraform の典型的な詰まり方も扱っています。演習モードは RouteLab と同じ、選択式・入力式・写経・4 択・音声暗記・カードの 6 種類です。
 
 シナリオとは別に、コマンド・サブコマンド・オプションを一問一答で覚え直せる暗記モード（/memo）もあります。姉妹サービスの Tech-Lab とアカウントを連携していて、体験版の範囲は誰でも、残りはメール確認済みのチケット制です。
 
-構成: React / TypeScript / Vite / TailwindCSS。`,
-    tech: ['React', 'TypeScript', 'Vite', 'TailwindCSS'],
+判定はコマンドの正規化（別名・オプション順）と完全一致で行い、コマンド辞書と出題範囲の突き合わせ、ヒントに答えが漏れていないかの検査を機械で回しています。教材は AES-GCM で暗号化して配信し、公開前に Playwright の E2E を通してから本番へ出します。
+
+構成: React / TypeScript / Vite / TailwindCSS / Playwright。`,
+    tech: ['React', 'TypeScript', 'Vite', 'TailwindCSS', 'Playwright', 'AES-GCM', 'nginx'],
     productUrl: 'https://cli-drill-lab.sorapenguin.dev',
     githubUrl: null,
     sections: [
@@ -804,6 +830,7 @@ Android 版には、パズルを始めるときに少しずつ消費するスタ
 export const taglines = {
   'project-ai-infra': 'AI と分担しながら、作って公開して運用し続けるための土台',
   'project-chemlab': '試薬を垂らし、電子を置き、動かした結果を見て考える化学。公開前',
+  'project-configlab': 'Dockerfile・Kubernetes・IAM の設定を読んで直す。設定レビューの教材。公開前',
   'project-dblab': 'ブラウザの中の本物の SQLite で SQL を書いて確かめる。無料・ログイン不要',
   'project-lodestar': '星から星へ進む放置探索ゲーム。クローズドテストの準備中',
   'project-wlclab': '無線 LAN コントローラの管理画面を模した操作ドリル',
@@ -813,7 +840,7 @@ export const taglines = {
   'project-routelab': 'Cisco CLI をブラウザで叩いて学ぶ演習。設定・障害切り分け・自動化まで扱う',
   'project-infralab': '症状から調べて原因にたどり着くまでを練習する障害対応の演習。多数の資格・技術トラック',
   'project-golab': '経路を 1 ホップずつ追い、構成の判断を選んで確かめる。AWS・Azure・GCP の教材',
-  'project-jet': 'コードの実行順序を追う読解問題集。Java から多言語へ',
+  'project-jet': 'コードの実行順序を追う読解問題集。Java・Kotlin・TypeScript・CSS の課程',
   'project-m': '自作の生成器でパズルを量産したパズルサイト',
   'project-l': 'Android RPG のブラウザ体験版。現在は公開を停止中',
 
@@ -829,7 +856,7 @@ export const taglines = {
   'project-starterra': '前哨基地を歩いて端末を探し、種類の違うパズルで記録を復元する。Google Play 公開済み',
   'project-starsaga': '1 つのコードから Android・デスクトップ・ブラウザへ出す収集 RPG。クローズドテスト中',
   'project-walllab': 'Cisco ASA ファイアウォール CLI のドリル。RouteLab の ASA 版',
-  'project-cdlab': 'Linux / Docker / Kubernetes / Ansible 横断のタイピング式 CLI ドリル',
+  'project-cdlab': 'Linux / Docker / Kubernetes / Git / Terraform 横断のタイピング式 CLI ドリル',
   'project-mathlab': '式を打ち込んで段階ごとに解き、そのたびに図が出る数学の問題集。課程ごとに少数無料＋チケット制',
   'project-h': 'Unity 製の無人島開拓ゲームを Kotlin Multiplatform で作り直した',
   'project-g': 'VPS 構成を AWS のマネージドサービスで組み直した Terraform 設計案',
@@ -849,7 +876,7 @@ export const workGroups = [
     label: '学習サイト',
     note: '資格や勉強のために作ってきたものです',
     variant: 'compact',
-    slugs: ['project-a', 'project-mathlab', 'project-chemlab', 'project-dblab', 'project-infralab', 'project-wlclab', 'project-walllab', 'project-gogolab', 'project-cdlab', 'project-jet', 'project-golab', 'project-m'],
+    slugs: ['project-a', 'project-mathlab', 'project-chemlab', 'project-configlab', 'project-dblab', 'project-infralab', 'project-wlclab', 'project-walllab', 'project-gogolab', 'project-cdlab', 'project-jet', 'project-golab', 'project-m'],
   },
   {
     id: 'app',
