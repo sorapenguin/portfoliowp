@@ -24,59 +24,10 @@ export const projects = [
     sections: [],
   },
   {
-    slug: 'project-dblab',
-    title: 'DBLab',
-    thumbnail: `${base}images/works/coming-soon.png`,
-    description: 'ブラウザの中で本物の SQLite を動かして、SQL を書いて練習できるサイト。結果の表を比べる問題と、できあがった状態を見る問題があります。無料・ログイン不要で本番公開中。',
-    detail: `DBLab — ブラウザで SQL を叩く演習サイト（本番公開中）
-
-RouteLab の「実際にコマンドを打つ」形式を、SQL に置き換えたものです。Cisco の機器は疑似エミュレーターを自作する必要がありましたが、SQL は SQLite を WebAssembly にしたものがそのままブラウザで動くので、本物のデータベースに対して書いて確かめられます。
-
-採点は 2 種類だけにしています。「この結果を出せ」という問題は最後に実行した SELECT の結果の表を比べ、「これを作れ」という問題は、できあがったデータベースの状態を検査します。どう書いたかは見ません。通らなかったときは、並び順が違う、出たのは 0 で求めているのは 2、のように理由を返します。
-
-サーバーもコンテナも要らない静的なサイトで、開けばすぐ動きます。無料・ログイン不要で公開していて、作り方は Zenn の記事にもまとめました。
-
-構成: TypeScript / Vite / sql.js（SQLite）。静的ファイルとして配信。`,
-    tech: ['TypeScript', 'Vite', 'sql.js', 'SQLite', 'WebAssembly'],
-    productUrl: 'https://database-lab.sorapenguin.dev',
-    githubUrl: null,
-    sections: [],
-  },
-  {
-    slug: 'project-lodestar',
-    title: 'Lodestar',
-    thumbnail: `${base}images/works/project-lodestar/lodestar-01-home.png`,
-    description: '星から星へ進み、鉱石を集めて仲間を育てる放置探索ゲーム。1 日に数分、短く遊ぶ前提で作った新作です。Kotlin / Compose 製・クローズドテストの準備中。',
-    detail: `Lodestar — 放置探索ゲーム（Android・クローズドテスト準備中）
-
-IdleMine で作った放置ゲームの設計を、一から作り直した新作です。1 日に 1〜2 回、数分だけ開く遊び方を前提に、星から星へ進み、鉱石を集め、仲間を育てます。コードは作り直し、IdleMine から流用したのは設計の考え方だけです。
-
-仲間は全員ドット絵で、疲れや機嫌、好感度があり、宿舎に家具を置けます。施設や道具、交易所、依頼、図鑑もあります。最後の星に着いたあとも探索や図鑑集めは続けられます。広告と課金は入れていません。
-
-ルールの部分と画面を分け、進み具合を機械的に確かめるシミュレーターも用意して、何日目にどこまで進めるかを調整しています。現在は Google Play のクローズドテストに向けた準備を進めている段階で、まだ公開はしていません。
-
-構成: Kotlin / Jetpack Compose。ルール・画面・シミュレーターを別モジュールに分割。`,
-    tech: ['Kotlin', 'Jetpack Compose'],
-    productUrl: null,
-    githubUrl: null,
-    inProgress: true,
-    sections: [
-      {
-        images: [
-          `${base}images/works/project-lodestar/lodestar-01-home.png`,
-          `${base}images/works/project-lodestar/lodestar-02-exploring.png`,
-          `${base}images/works/project-lodestar/lodestar-03-companions.png`,
-          `${base}images/works/project-lodestar/lodestar-04-dorm.png`,
-        ],
-        caption: '星の上で鉱石を集める探索の画面と、仲間の一覧、宿舎の画面です。仲間は全員ドット絵で、疲れや機嫌によって様子が変わります。',
-      },
-    ],
-  },
-  {
     slug: 'project-chemlab',
     title: 'ChemLab',
     thumbnail: `${base}images/works/project-chemlab/chemlab-mobile-atom.png`,
-    description: '化学を、読むのではなく操作して確かめる学習サイト。電子を殻に置く、試薬を垂らす、条件を変える。動かした結果がその場で絵になって返ってきます。四択の問題集にしない、図を主役にする、判定ボタンを押させない、という設計原則を決めて作っています。公開前の開発中です。',
+    description: '化学を、読むのではなく操作して確かめる学習サイト。電子を殻に置く、試薬を垂らす、条件を変える。動かした結果がその場で絵になって返ってきます。開発中。',
     detail: `ChemLab — 操作して確かめる化学
 
 化学は暗記科目にされがちですが、実際には条件を変えると結果が変わる分野です。四択で覚えるより、自分で動かして確かめたほうが早いはずだと思って作りました。
@@ -85,9 +36,7 @@ IdleMine で作った放置ゲームの設計を、一から作り直した新�
 
 滴定のラボでは、ビュレットから少しずつ落として色の変化を見ます。pH は測れません。落とした量と色だけが手がかりで、そこから濃度を求めます。実験の手つきをそのまま演習にしています。
 
-分野ごとに専用の仕組みを用意していて、組み立てる・見て確かめる・条件を変える・実験する、と関わり方が変わります。同じ画面の使い回しにならないようにしているところが、作っていて一番時間のかかるところです。
-
-作る前に設計原則を文章にしています。四択問題集にしない、状態そのものが回答になる、図が主役で文章は補助にする、「判定」ボタンを押させず操作した時点で結果が見える、といったものです。新しいラボを足すときは、この原則に照らして通るかを確かめてから作っています。まだ公開はしておらず、手元で磨いている段階です。`,
+分野ごとに専用の仕組みを用意していて、組み立てる・見て確かめる・条件を変える・実験する、と関わり方が変わります。同じ画面の使い回しにならないようにしているところが、作っていて一番時間のかかるところです。`,
     tech: ['TypeScript', 'React', 'Vite'],
     productUrl: null,
     githubUrl: null,
@@ -130,15 +79,16 @@ Catalyst Center 風のコントローラ画面、Catalyst SD-WAN Manager 風の�
     slug: 'project-gogolab',
     title: 'GogoLab',
     thumbnail: `${base}images/works/project-gogolab/project-gogolab-thumb.png`,
-    description: '情報処理技術者試験の午後問題（記述式・論文式）を、ブラウザで演習できるサイト。複数の試験区分をカバーし、書いた答案は採点用のプロンプトをコピーして手元の AI に評価してもらえます。本番公開中です。',
-    detail: `GogoLab — 記述式・論文式の演習サイト（本番公開中）
+    description: '情報処理技術者試験の午後問題（記述式・論文式）を、ブラウザで演習できるサイト。複数の試験区分をカバーし、書いた答案は採点用のプロンプトをコピーして手元の AI に評価してもらえます。',
+    detail: `GogoLab — 記述式・論文式の演習サイト
 
 午後試験は記述式・論文式のため、書いたあとに「これで何点なのか」が分からないまま終わりがちです。そこで、解答したあとに採点用のプロンプトを組み立ててコピーできる形にしました。手元の AI に貼れば、採点基準や評価の観点に沿った講評が返ってきます。
 
 記述式はネットワークスペシャリストを中心に複数の試験区分の問題を、論文式は SA・ST・AU・PM・SM の区分を用意しています。論文式には唯一の正解がないため、参考答案は模範解答ではなく「こう書けばいい」の見本として、自分の経験で書き直す前提で置いています。答案には字数チェックや紋切り型表現の検出といったセルフチェック、120 分の練習タイマーも付けています。AI からの評価を貼り戻して記録しておける機能もあり、自分の答案がどう変わったかをあとから見返せます。`,
     tech: ['React', 'TypeScript', 'Vite'],
-    productUrl: 'https://gogolab.sorapenguin.dev/',
+    productUrl: null,
     githubUrl: null,
+    inProgress: true,
     sections: [
       {
         images: [
@@ -262,8 +212,8 @@ Catalyst Center 風のコントローラ画面、Catalyst SD-WAN Manager 風の�
     slug: 'project-c',
     title: 'StellarRise',
     thumbnail: `${base}images/works/project-c/project-c-1.png`,
-    description: '武器を合成して強化し、ステージを進める放置型 RPG。長く遊んできたジャンルなので、遊ぶ側としての感覚を設計に入れています。Google Play で公開済み。Kotlin + Ktor のフルスタック構成。',
-    detail: `StellarRise — 放置型 RPG（Android / Ktor API・Google Play 公開済み）
+    description: '武器を合成して強化し、ステージを進める放置型 RPG。長く遊んできたジャンルなので、遊ぶ側としての感覚を設計に入れています。Kotlin + Ktor のフルスタック構成。',
+    detail: `StellarRise — 放置型 RPG（Android / Ktor API）
 
 自分が面白いと思うゲームを実装してみたかった、というのが出発点です。放置ゲームは長く遊んでいるジャンルでした。
 
@@ -271,8 +221,7 @@ Catalyst Center 風のコントローラ画面、Catalyst SD-WAN Manager 風の�
 
 構成: Kotlin / MVVM / Clean Architecture / Room / DataStore / WorkManager / Retrofit。サーバーは Ktor / PostgreSQL / JWT、Docker で配置。`,
     tech: ['Kotlin', 'MVVM', 'Clean Architecture', 'StateFlow', 'Coroutines', 'Room', 'DataStore', 'WorkManager', 'Retrofit', 'Navigation Component', 'Ktor', 'PostgreSQL', 'JWT', 'Docker'],
-    // TODO: Google Play のストア URL が確認できたらここへ入れる（推測では作らない）
-    productUrl: null,
+    productUrl: 'https://github.com/sorapenguin/games-android/releases/tag/idlegame-v1.2.0',
     githubUrl: null,
     sections: [
       {
@@ -297,16 +246,14 @@ Catalyst Center 風のコントローラ画面、Catalyst SD-WAN Manager 風の�
   },
   {
     slug: 'project-jet',
-    title: 'JET（TraceLab）',
+    title: 'JET',
     thumbnail: `${base}images/works/project-jet/project-jet-thumb.png`,
-    description: 'コードを読んで「実行するとどうなるか」を答える問題集。Java から始め、JavaScript・Python・TypeScript などへ広げています。知識問題ではなく、実行順序を追う練習に絞っています。React + TypeScript 製・VPS で本番運用中。',
-    detail: `JET（TraceLab）— コード実行トレース問題集（本番運用中）
+    description: 'Java のコードを読んで「実行するとどうなるか」を答える問題集。知識問題ではなく、実行順序を追う練習に絞っています。React + TypeScript 製・VPS で本番運用中。',
+    detail: `JET — Java 実行トレース問題集（本番運用中）
 
 Java の学習で、知識よりも先にコードを追う速度で詰まったのが作ったきっかけです。
 
 「このコードが動くとどうなるか」だけを問う問題集です。Silver / Gold の頻出テーマを、実行結果を答える形式に置き換えています。期待値は javac の実行結果と機械照合してから登録しています。
-
-最近は Java 以外の言語にも広げ、1 つの題材を段階ごとにたどる教材と、学ぶ順番を示す「学習の順路」の画面を加えています。教材の根拠になる規則は、1 本ずつ人が確認して承認したものだけを使っています。
 
 構成: React / TypeScript / Vite。Docker + Traefik で VPS に配置。`,
     tech: ['React', 'TypeScript', 'Vite', 'Docker', 'Traefik', 'VPS'],
@@ -324,22 +271,18 @@ Java の学習で、知識よりも先にコードを追う速度で詰まった
   },
   {
     slug: 'project-e',
-    title: 'Elementa',
+    title: 'AlchemyGame',
     thumbnail: `${base}images/works/project-e/project-e-3-2.png`,
-    description: '4 元素から素材を発見・合成していく放置系の錬金術ゲーム（旧称 AlchemyGame）。最終素材を合成するごとに世界のテーマが変わります。Google Play でクローズドテスト中。Kotlin 製。',
-    detail: `Elementa — 放置系錬金ゲーム（Android / Ktor API・クローズドテスト中）
+    description: '4 元素から素材を発見・合成していく放置系の錬金術ゲーム。プレステージごとに世界のテーマが変わる構成です。Kotlin 製。',
+    detail: `AlchemyGame — 放置系錬金ゲーム（Android / Ktor API）
 
 錬成と放置を組み合わせたら面白くなるか試したかった作品です。
 
 素材を合成して発見を広げ、最終素材の合成で世界が切り替わります。錬金術から料理・生物進化・宇宙・文明史へとテーマが変わり、それぞれの進行を独立して管理します。欲しい素材から材料をさかのぼる一括合成と、期限付きの引継ぎコードを備えています。
 
-公開名は Elementa で、現在は Google Play のクローズドテストで遊んでもらいながら調整しています。ワールド 1 は無料で、残りのワールドは買い切りで解放する形です。広告はオフライン報酬の 2 倍受け取りなど任意のものと、発見の区切りでのごく限られた表示にとどめ、遊び始めてしばらくは出さないようにしています。
-
-構成: Kotlin / MVVM / Clean Architecture / DataStore / WorkManager / Retrofit / Google Play Billing / AdMob。サーバーは Ktor / PostgreSQL / JWT。`,
-    tech: ['Kotlin', 'MVVM', 'Clean Architecture', 'UseCase', 'StateFlow', 'Coroutines', 'DataStore', 'EncryptedSharedPreferences', 'WorkManager', 'Retrofit', 'Navigation Component', 'Google Play Billing', 'AdMob', 'Ktor', 'PostgreSQL', 'JWT', 'Docker'],
-    // TODO: Google Play の公開後 URL が確認できたらここへ入れる（クローズドテスト中のため未設定）
-    productUrl: null,
-    inProgress: true,
+構成: Kotlin / MVVM / Clean Architecture / DataStore / WorkManager / Retrofit。サーバーは Ktor / PostgreSQL / JWT。`,
+    tech: ['Kotlin', 'MVVM', 'Clean Architecture', 'UseCase', 'StateFlow', 'Coroutines', 'DataStore', 'EncryptedSharedPreferences', 'WorkManager', 'Retrofit', 'Navigation Component', 'Ktor', 'PostgreSQL', 'JWT', 'Docker'],
+    productUrl: 'https://github.com/sorapenguin/games-android/releases/tag/alchemygame-v1.0.0',
     githubUrl: null,
     sections: [
       {
@@ -392,8 +335,8 @@ Android 版のゲームループをブラウザ向けに実装したデモです
     slug: 'project-j',
     title: 'StarForge',
     thumbnail: `${base}images/works/project-j/project-j-2-1.png`,
-    description: 'モンスター育成合成・ターン制ローグライク・ノノグラム・塗り絵を 1 本にまとめた Android ゲーム。Google Play で公開済み。Kotlin 製。',
-    detail: `StarForge — 複合ジャンル Android ゲーム（Google Play 公開済み）
+    description: 'モンスター育成合成・ターン制ローグライク・ノノグラム・塗り絵を 1 本にまとめた Android ゲーム。Kotlin 製。',
+    detail: `StarForge — 複合ジャンル Android ゲーム
 
 パズルに育成とローグライクを足したら遊べるものになるか、試した作品です。
 
@@ -401,8 +344,7 @@ Android 版のゲームループをブラウザ向けに実装したデモです
 
 構成: Kotlin / MVVM / Clean Architecture / DataStore / Retrofit / OkHttp、描画は Canvas。時刻とパズル配信は Ktor API。`,
     tech: ['Kotlin', 'MVVM', 'Clean Architecture', 'StateFlow', 'Coroutines', 'DataStore', 'Gson', 'Retrofit', 'OkHttp', 'Navigation Component', 'Canvas', 'JUnit 4', 'Ktor'],
-    // TODO: Google Play のストア URL が確認できたらここへ入れる（推測では作らない）
-    productUrl: null,
+    productUrl: 'https://github.com/sorapenguin/games-android/releases/tag/starforge-v1.1.0',
     githubUrl: null,
     sections: [
       {
@@ -594,14 +536,12 @@ ALB からプライベートサブネットの ECS Fargate、DB サブネット�
     slug: 'project-infralab',
     title: 'InfraLab',
     thumbnail: `${base}images/works/project-infralab/project-infralab-thumb.png`,
-    description: 'Linux の障害対応を、四択ではなく「調べて・原因を選んで・直して・復旧を確認する」流れで練習する学習アプリ。Linux からクラウド・ネットワーク・セキュリティ・プロジェクト管理まで、多数の資格・技術のトラックに広がっています。C# / .NET 製・VPS で本番運用中。',
+    description: 'Linux の障害対応を、四択ではなく「調べて・原因を選んで・直して・復旧を確認する」流れで練習する学習アプリ。C# / .NET 製・VPS で本番運用中。',
     detail: `InfraLab — 障害対応の演習サービス（本番運用中）
 
 単純な四択問題集ではない体験ができないか、と考えたのが出発点です。あわせて C# で 1 本作りたい、という動機もありました。
 
 現象を確認し、コマンドで調べ、原因を選び、対処し、復旧を確認する、という順に判断を積み上げます。正答と採点ルールはサーバー内部に置き、クライアントには選択肢のラベルだけを送ります。
-
-最初は Linux の障害対応が中心でしたが、資格・技術ごとのトラックを増やし続けており、いまは多数のトラックと数千規模の演習になっています。公開前には、内容の検証とレビューを別工程で通しています。
 
 構成: C# / .NET / ASP.NET Core Minimal API / Blazor WebAssembly / EF Core / PostgreSQL。Docker + Traefik で VPS に配置。`,
     tech: ['C#', '.NET 10', 'ASP.NET Core', 'Blazor WebAssembly', 'EF Core 10', 'Npgsql', 'PostgreSQL', 'Docker', 'VPS'],
@@ -613,14 +553,12 @@ ALB からプライベートサブネットの ECS Fargate、DB サブネット�
     slug: 'project-golab',
     title: 'GoLab（PathTraceLab）',
     thumbnail: `${base}images/works/project-golab/project-golab-1.png`,
-    description: 'HTTP リクエストが DNS から CDN・ロードバランサー・WAF を経てアプリに届くまでを、経路単位でたどって学ぶサービス。AWS に加えて Azure・GCP の教材にも広げ、設計判断を選んで確かめる形のラボを多数収録しています。Go 製・VPS で本番運用中。',
+    description: 'HTTP リクエストが DNS から CDN・ロードバランサー・WAF を経てアプリに届くまでを、経路単位でたどって学ぶサービス。Go 製・VPS で本番運用中。',
     detail: `GoLab（PathTraceLab）— 通信経路の学習サービス（本番運用中）
 
 Go で 1 本作ること、そして外部依存を持たないという制約を先に決めて始めた作品です。
 
 設定を選んで仮想的にリクエストを流すと、各段で何が起きて結果がどうなったかが展開されます。ロードバランサーのヘルスチェックやタイムアウトの階層関係など、実務で判断に迷うところを題材にしています。標準ライブラリだけで書き、静的ファイルもバイナリに埋め込んで配布物を 1 個にしています。
-
-当初は通信経路が中心でしたが、いまは AWS の設計判断（構成を選んで、なぜそうなるかを確かめる形）を中心に、Azure・GCP の試験範囲の教材まで増やしています。試験ごとに代表の教材だけ無料で、残りはチケット制です。教材の公開は、内容の確認を通ったものだけに絞っています。
 
 構成: Go 標準ライブラリのみ、embed.FS でシングルバイナリ。Docker + Traefik で VPS に配置。`,
     tech: ['Go', 'net/http', 'embed.FS', 'Docker', 'VPS'],
@@ -668,14 +606,14 @@ RouteLab と同じ「実際にコマンドを打つ」形式を、ファイア�
     slug: 'project-cdlab',
     title: 'CLIDrillLab',
     thumbnail: `${base}images/works/project-cdlab/project-cdlab-thumb.png`,
-    description: 'Linux（LPIC）を中心に、Docker・Kubernetes・Ansible も交えたタイピング式の CLI ドリル。一問一答の暗記モードもあります。React + TypeScript 製・本番公開中。',
+    description: 'Linux（LPIC）を中心に、Docker・Kubernetes も交えたタイピング式の CLI ドリル。React + TypeScript 製・本番公開中。',
     detail: `CLIDrillLab — Linux / コンテナの CLI ドリル（本番公開中）
 
 LPIC の上位試験を勉強していて、追加でやれる教材が少なかったのが作ったきっかけです。RouteLab の Cisco 版に対する Linux 版にあたります。
 
-「症状の確認 → 調査 → 対処 → 復旧確認」の順に、数ステップのコマンドを続けて打ちます。LPIC の複数レベルを中心に、Docker・Kubernetes・Ansible の典型的な詰まり方も扱っています。演習モードは RouteLab と同じ、選択式・入力式・写経・4 択・音声暗記・カードの 6 種類です。
+「症状の確認 → 調査 → 対処 → 復旧確認」の順に、数ステップのコマンドを続けて打ちます。LPIC の複数レベルを中心に、Docker・Kubernetes の典型的な詰まり方も扱っています。演習モードは RouteLab と同じ、選択式・入力式・写経・4 択・音声暗記・カードの 6 種類です。
 
-シナリオとは別に、コマンド・サブコマンド・オプションを一問一答で覚え直せる暗記モード（/memo）もあります。姉妹サービスの Tech-Lab とアカウントを連携していて、体験版の範囲は誰でも、残りはメール確認済みのチケット制です。
+シナリオとは別に、コマンド・サブコマンド・オプションを一問一答で覚え直せる暗記モード（/memo）もあります。姉妹サービスの Tech-Lab とアカウントを連携しています。
 
 構成: React / TypeScript / Vite / TailwindCSS。`,
     tech: ['React', 'TypeScript', 'Vite', 'TailwindCSS'],
@@ -697,7 +635,7 @@ LPIC の上位試験を勉強していて、追加でやれる教材が少なか
     slug: 'project-mathlab',
     title: 'MathLab',
     thumbnail: `${base}images/works/project-mathlab/mathlab-solve-problem.png`,
-    description: '数学を目で見ながら学べる場所がほしくて作った学習サイト。式をそのまま打ち込んで解き進められて、途中の段階ごとに図が出ます。課程ごとに少数の問題は無料で、残りはメール確認済みのチケット制にしています。',
+    description: '数学を目で見ながら learn できる場所がほしくて作った学習サイト。式をそのまま打ち込んで解き進められて、途中の段階ごとに図が出ます。ブラウザだけで動きます。',
     detail: `MathLab — 数学を、目で見ながら解く
 
 数学を視覚的に学べる場所を作ってみたかった、というのが出発点です。教科書や問題集は文字と式が並んでいるだけで、頭の中でイメージを組み立てられる人しか楽しめません。図が一緒に動けば、もっと分かるはずだと思っていました。
@@ -708,9 +646,7 @@ LPIC の上位試験を勉強していて、追加でやれる教材が少なか
 
 もうひとつ、「計算はせず、次の一手だけを選ぶ」モードがあります。数値は聞かず、この式に対して最初に立てる方針は何か、次に何をするか、だけを選んでいきます。計算力ではなく解き方そのものを覚えたいときのためのものです。
 
-採点はブラウザの中で完結するので、開けばすぐ動きます。
-
-アクセスは、他の学習サイトと同じ形に揃えています。課程ごとに代表的な数問は誰でも無料で解け、残りはメール確認済みのアカウントでチケットを使って開く仕組みです。無料の範囲で、図の出方や解き方の流れは確かめられます。`,
+サーバーを使わずブラウザの中だけで採点まで完結するので、開けばすぐ動きます。`,
     tech: ['Python', 'JavaScript', 'SymPy', '静的サイト'],
     productUrl: 'https://mathlab.sorapenguin.dev',
     githubUrl: null,
@@ -729,7 +665,7 @@ LPIC の上位試験を勉強していて、追加でやれる教材が少なか
     slug: 'project-starterra',
     title: 'StarTerra',
     thumbnail: `${base}images/works/project-starterra/starterra-web-map.png`,
-    description: '小さな星の前哨基地を歩き回り、見つけた端末から失われた記録を復元していく探索パズル集。推理・配置・空間の組み替えまで、頭の使い方が毎回変わるようにパズルを選んで 1 つの世界に置いています。Android は Google Play で公開済み、ブラウザでもそのまま遊べます。',
+    description: '小さな星の前哨基地を歩き回り、見つけた端末から失われた記録を復元していく探索パズル集。推理・配置・空間の組み替えまで、頭の使い方が毎回変わるようにパズルを選んで 1 つの世界に置いています。ブラウザでそのまま遊べます。',
     detail: `StarTerra — 星の前哨基地を歩いて、記録を復元する
 
 置き去りにされた小さな前哨基地を歩き回り、あちこちに残された端末を見つけて、失われた記録を復元していくゲームです。端末を開くとパズルが始まります。
@@ -740,10 +676,8 @@ LPIC の上位試験を勉強していて、追加でやれる教材が少なか
 
 作っていていちばん時間を使ったのは、パズルの中身でした。問題は自動生成しているのですが、答えが 1 つに決まることを保証しても、それだけでは面白くなりません。遠回しな手がかりばかりで取っかかりが無い問題や、逆に答えをほとんど配ってしまっている問題が混ざるからです。解けるかどうかとは別に「取っかかりがあるか」「答えが配られていないか」を見る検査を用意して、出題そのものの質を確かめながら作っています。
 
-Kotlin Multiplatform（KorGE）で書いていて、Android・デスクトップ・ブラウザのどれでも動きます。インストールなしで遊べるのはそのためです。
-
-Android 版には、パズルを始めるときに少しずつ消費するスタミナ制と、広告（クリア後の全画面広告・スタミナ回復のリワード広告）、全画面広告を消す買い切り課金を入れています。スタミナの残量はサーバーを正としつつ、端末側では待たせずに即時判定し、通信できないときは残量を決め打ちしない作りにしています。`,
-    tech: ['Kotlin', 'Kotlin Multiplatform', 'KorGE', 'JavaScript', 'AdMob', 'Google Play Billing', 'Ktor'],
+Kotlin Multiplatform（KorGE）で書いていて、Android・デスクトップ・ブラウザのどれでも動きます。インストールなしで遊べるのはそのためです。`,
+    tech: ['Kotlin', 'Kotlin Multiplatform', 'KorGE', 'JavaScript'],
     productUrl: 'https://starterra.sorapenguin.dev',
     githubUrl: null,
     sections: [
@@ -769,16 +703,16 @@ Android 版には、パズルを始めるときに少しずつ消費するスタ
     slug: 'project-starsaga',
     title: 'StarSaga',
     thumbnail: `${base}images/works/project-starsaga/project-starsaga-2.png`,
-    description: 'ブラウザでもスマホでも遊べるモンスター収集 RPG。ひとつのコードから Android・デスクトップ・ブラウザの 3 つに出せる作りです。現在は Google Play でクローズドテスト中。Kotlin Multiplatform（KorGE）製。',
+    description: 'ブラウザでもスマホでも遊べるモンスター収集 RPG。ひとつのコードから Android・デスクトップ・ブラウザの 3 つに出しています。Kotlin Multiplatform（KorGE）製。',
     detail: `StarSaga — モンスター収集 RPG（Kotlin Multiplatform / KorGE）
 
 自分が面白いと思うゲームを実装してみたかった、というのが出発点です。
 
-星を渡り歩いて仲間を集め、出撃 3 体の役割の組み合わせで決まる「星座」を集めます。第 1 惑星から第 4 惑星まで通してプレイでき、エンディングまで到達します。ひとつのコードから Android・デスクトップ・ブラウザの 3 つに出せる作りで、ブラウザ版はインストールなしで遊べます。Android 版は Google Play のクローズドテストで遊んでもらい、指摘を受けながら直しています。
+星を渡り歩いて仲間を集め、出撃 3 体の役割の組み合わせで決まる「星座」を集めます。第 1 惑星から第 4 惑星まで通してプレイでき、エンディングまで到達します。ひとつのコードから Android・デスクトップ・ブラウザの 3 つに出しており、ブラウザ版はインストールなしで遊べます。
 
-構成: Kotlin / KorGE / Kotlin Multiplatform（Android / JVM / Kotlin/JS）。ブラウザ版は Docker + nginx で配信する想定です。`,
+構成: Kotlin / KorGE / Kotlin Multiplatform（Android / JVM / Kotlin/JS）。ブラウザ版は Docker + nginx で配信予定。`,
     tech: ['Kotlin', 'KMP', 'KorGE', 'Kotlin/JS', 'kotlinx.serialization', 'DataStore', 'kotlin.test', 'Docker', 'nginx'],
-    // TODO: ブラウザ版を starsaga.sorapenguin.dev へデプロイして応答を確認できたら、そのURLをここに入れる
+    // TODO: starsaga.sorapenguin.dev へデプロイしたら、そのURLをここに入れる
     productUrl: null,
     githubUrl: null,
     inProgress: true,
@@ -803,34 +737,32 @@ Android 版には、パズルを始めるときに少しずつ消費するスタ
 
 export const taglines = {
   'project-ai-infra': 'AI と分担しながら、作って公開して運用し続けるための土台',
-  'project-chemlab': '試薬を垂らし、電子を置き、動かした結果を見て考える化学。公開前',
-  'project-dblab': 'ブラウザの中の本物の SQLite で SQL を書いて確かめる。無料・ログイン不要',
-  'project-lodestar': '星から星へ進む放置探索ゲーム。クローズドテストの準備中',
+  'project-chemlab': '試薬を垂らし、電子を置き、動かした結果を見て考える化学',
   'project-wlclab': '無線 LAN コントローラの管理画面を模した操作ドリル',
-  'project-gogolab': '情報処理技術者試験の午後問題を、記述式・論文式のまま演習する。公開中',
+  'project-gogolab': '情報処理技術者試験の午後問題を、記述式・論文式のまま演習する',
   // 本番稼働中の Web サービス
   'project-a': 'IT 資格の問題演習サービス。分野を横断して解ける',
-  'project-routelab': 'Cisco CLI をブラウザで叩いて学ぶ演習。設定・障害切り分け・自動化まで扱う',
-  'project-infralab': '症状から調べて原因にたどり着くまでを練習する障害対応の演習。多数の資格・技術トラック',
-  'project-golab': '経路を 1 ホップずつ追い、構成の判断を選んで確かめる。AWS・Azure・GCP の教材',
-  'project-jet': 'コードの実行順序を追う読解問題集。Java から多言語へ',
+  'project-routelab': 'Cisco CLI をブラウザで叩いて学ぶ演習。設定と障害切り分けの両方を扱う',
+  'project-infralab': '症状から調べて原因にたどり着くまでを練習する障害対応の演習',
+  'project-golab': 'HTTP が DNS・CDN・LB・WAF を通る経路を 1 ホップずつ追う',
+  'project-jet': 'Java コードの実行順序を追う読解問題集',
   'project-m': '自作の生成器でパズルを量産したパズルサイト',
   'project-l': 'Android RPG のブラウザ体験版。現在は公開を停止中',
 
   // Android / デスクトップアプリ
-  'project-c': '武器を合成して進める放置 RPG。Google Play 公開済み',
-  'project-e': '元素を組み合わせて素材を発見していく放置系の錬金術ゲーム。クローズドテスト中',
-  'project-j': '育成合成・ローグライク・パズルを 1 本にまとめた Android ゲーム。Google Play 公開済み',
+  'project-c': '武器を合成して進める放置 RPG。Kotlin + Ktor のフルスタック',
+  'project-e': '元素を組み合わせて素材を発見していく放置系の錬金術ゲーム',
+  'project-j': '育成合成・ローグライク・パズルを 1 本にまとめた Android ゲーム',
   'project-f': '掘る・仲間を増やす・派遣で回す採掘放置ゲーム。Unity / C#',
   'project-d': 'Jetpack Compose 製のパズル。最初に完成まで持っていけた作品',
 
   // 運用基盤・開発中
   'project-i': 'VPS 1 台に本番サービスを同居させている個人インフラ',
-  'project-starterra': '前哨基地を歩いて端末を探し、種類の違うパズルで記録を復元する。Google Play 公開済み',
-  'project-starsaga': '1 つのコードから Android・デスクトップ・ブラウザへ出す収集 RPG。クローズドテスト中',
+  'project-starterra': '前哨基地を歩いて端末を探し、種類の違うパズルで記録を復元する',
+  'project-starsaga': '1 つのコードから Android・デスクトップ・ブラウザへ出す収集 RPG',
   'project-walllab': 'Cisco ASA ファイアウォール CLI のドリル。RouteLab の ASA 版',
-  'project-cdlab': 'Linux / Docker / Kubernetes / Ansible 横断のタイピング式 CLI ドリル',
-  'project-mathlab': '式を打ち込んで段階ごとに解き、そのたびに図が出る数学の問題集。課程ごとに少数無料＋チケット制',
+  'project-cdlab': 'Linux / Docker / Kubernetes 横断のタイピング式 CLI ドリル',
+  'project-mathlab': '式を打ち込んで段階ごとに解き、そのたびに図が出る数学の問題集',
   'project-h': 'Unity 製の無人島開拓ゲームを Kotlin Multiplatform で作り直した',
   'project-g': 'VPS 構成を AWS のマネージドサービスで組み直した Terraform 設計案',
   'project-b': 'Spring Boot から Ktor へ移植した学習用 EC。運用後に停止・アーカイブ',
@@ -849,14 +781,14 @@ export const workGroups = [
     label: '学習サイト',
     note: '資格や勉強のために作ってきたものです',
     variant: 'compact',
-    slugs: ['project-a', 'project-mathlab', 'project-chemlab', 'project-dblab', 'project-infralab', 'project-wlclab', 'project-walllab', 'project-gogolab', 'project-cdlab', 'project-jet', 'project-golab', 'project-m'],
+    slugs: ['project-a', 'project-mathlab', 'project-chemlab', 'project-infralab', 'project-wlclab', 'project-walllab', 'project-gogolab', 'project-cdlab', 'project-jet', 'project-golab', 'project-m'],
   },
   {
     id: 'app',
     label: 'Android・ゲーム開発',
     note: '設計の考え方を、ジャンルを変えて試している場でもあります',
     variant: 'compact',
-    slugs: ['project-e', 'project-c', 'project-j', 'project-f', 'project-d', 'project-h', 'project-starsaga', 'project-lodestar'],
+    slugs: ['project-e', 'project-c', 'project-j', 'project-f', 'project-d', 'project-h', 'project-starsaga'],
   },
   {
     id: 'other',

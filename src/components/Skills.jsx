@@ -16,7 +16,7 @@ const skillGroups = [
   {
     label: 'インフラ・運用',
     accent: '#2e7d6e',
-    lead: 'VPS 1 台に複数のサービスを同居させ、監視と自動デプロイまで組んでいます。',
+    lead: 'VPS 1 台に 6 サービスを同居させ、監視と自動デプロイまで組んでいます。',
     items: [
       { name: 'Docker / Docker Compose', used: '全サービスをコンテナで配置' },
       { name: 'Traefik', used: 'マルチドメイン振り分け + 証明書自動更新' },
@@ -32,10 +32,10 @@ const skillGroups = [
     accent: '#8B5CA7',
     lead: '手を動かす部分と、それを壊さないための仕組みの両方を作っています。',
     items: [
-      { name: 'Kotlin / Jetpack Compose', used: 'StellarRise・StarForge・StarTerra などを Google Play で公開' },
-      { name: 'Kotlin Multiplatform（KorGE）', used: 'StarTerra・StarSaga を Android / PC / ブラウザへ' },
+      { name: 'Kotlin / Jetpack Compose', used: 'StellarRise・AlchemyGame ほか 5 本を配布' },
+      { name: 'Kotlin Multiplatform（KorGE）', used: 'StarSaga を Android / PC / ブラウザへ' },
       { name: 'Unity / C#', used: 'IdleMine' },
-      { name: 'Ollama + Python パイプライン', used: '問題の下書き生成（多数の科目）' },
+      { name: 'Ollama + Python パイプライン', used: '問題の下書き生成（46 科目）' },
       { name: 'AI エージェントによる可解性検証', used: '出題を実際に解かせて破綻を検出' },
       { name: '自動回帰テスト', used: 'vitest / JUnit / go test で出題品質を固定' },
     ],
