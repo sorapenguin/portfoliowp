@@ -97,7 +97,7 @@ export default function Works() {
           制作物 <span className="sub-title">Works</span>
         </h2>
         <p className="section-lead">
-          学習サービスを軸に 21 件。触れるものから順に並べています。
+          学習サービスを中心に、ゲームやインフラも作っています。
         </p>
 
         {workGroups.map((group) => {
@@ -107,7 +107,6 @@ export default function Works() {
               <div className="work-group-head">
                 <h3 className="work-group-label">
                   {group.label}
-                  <span className="work-group-count">{items.length}</span>
                 </h3>
                 <p className="work-group-note">{group.note}</p>
               </div>

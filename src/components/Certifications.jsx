@@ -55,8 +55,6 @@ const studiedCerts = [
   'CCNP ENCOR',
 ]
 
-import LearningHistory from './LearningHistory'
-
 export default function Certifications() {
   return (
     <section id="certifications">
@@ -107,7 +105,6 @@ export default function Certifications() {
           </div>
         </div>
 
-        <LearningHistory />
       </div>
     </section>
   )
